@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caramello Propiedades | Mar del Plata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --teal:       #1a7a6e;
+  --teal-d:     #12574d;
+  --teal-l:     #2a9d8f;
+  --teal-xl:    #eaf4f2;
+  --teal-xxl:   #f3faf9;
+  --gray:       #6b7b8d;
+  --gray-d:     #3a4a5a;
+  --gray-l:     #e8edf2;
+  --gray-ll:    #f5f7f9;
+  --white:      #ffffff;
+  --ink:        #1c2b2a;
+  --border:     rgba(26,122,110,0.12);
+  --border-g:   #e2e8ed;
+  --sh-sm:      0 2px 12px rgba(26,122,110,0.08);
+  --sh-md:      0 6px 32px rgba(26,122,110,0.12);
+  --sh-lg:      0 16px 56px rgba(26,122,110,0.16);
+  --r:          10px;
+  --r-lg:       18px;
+  --r-xl:       28px;
+  --ease:       cubic-bezier(0.4,0,0.2,1);
+  --t:          0.3s var(--ease);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+body { font-family:'Outfit', sans-serif; color:var(--ink); background:var(--white); overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+h1,h2,h3,h4 { font-family:'Cormorant Garamond', serif; }
+img { display:block; max-width:100%; }
+button { font-family:'Outfit', sans-serif; cursor:pointer; }
+a { text-decoration:none; }
+
+/* ── ICONS SVG ── */
+.icon { display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+.icon svg { display:block; }
+
+/* ── PAGES ── */
+.page { display:none; }
+.page.active { display:block; }
+
+/* ══════════════════════════════════════
+   NAV
+══════════════════════════════════════ */
+#nav {
+  position:fixed; inset:0 0 auto 0; z-index:900;
+  height:72px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 5%;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(20px) saturate(1.8);
+  border-bottom:1px solid transparent;
+  transition:border-color var(--t), box-shadow var(--t);
+}
+#nav.solid { border-color:var(--border-g); box-shadow:0 1px 20px rgba(0,0,0,0.06); }
+
+.nav-brand { display:flex; align-items:center; gap:11px; cursor:pointer; }
+
+/* Logo SVG mark */
+.brand-mark { width:38px; height:38px; }
+
+.brand-text { line-height:1; }
+.brand-text strong { display:block; font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:700; color:var(--teal); letter-spacing:0.01em; }
+.brand-text span { display:block; font-size:9.5px; font-weight:500; color:var(--gray); letter-spacing:0.18em; text-transform:uppercase; margin-top:1px; }
+
+.nav-menu { display:flex; align-items:center; gap:2px; list-style:none; }
+.nav-menu a {
+  display:block; padding:8px 15px;
+  font-size:13.5px; font-weight:500; color:var(--gray-d);
+  border-radius:8px; cursor:pointer;
+  transition:color var(--t), background var(--t);
+}
+.nav-menu a:hover { color:var(--teal); background:var(--teal-xl); }
+.nav-menu a.active { color:var(--teal); }
+
+.nav-cta {
+  display:flex; align-items:center; gap:8px;
+  padding:10px 22px; border-radius:9px; border:none;
+  background:var(--teal); color:var(--white);
+  font-size:13.5px; font-weight:600;
+  transition:background var(--t), transform var(--t), box-shadow var(--t);
+}
+.nav-cta:hover { background:var(--teal-d); transform:translateY(-1px); box-shadow:0 6px 20px rgba(26,122,110,0.28); }
+.nav-cta svg { width:15px; height:15px; }
+
+.nav-burger { display:none; flex-direction:column; gap:5px; padding:6px; border:none; background:none; cursor:pointer; }
+.nav-burger span { display:block; width:22px; height:1.5px; background:var(--ink); border-radius:2px; transition:var(--t); }
+
+/* ══════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════ */
+.btn {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:14px 28px; border-radius:10px; border:none;
+  font-size:14px; font-weight:600; cursor:pointer;
+  transition:transform var(--t), box-shadow var(--t), background var(--t), color var(--t);
+}
+.btn:hover { transform:translateY(-2px); }
+
+.btn-primary { background:var(--white); color:var(--teal-d); }
+.btn-primary:hover { box-shadow:0 8px 28px rgba(0,0,0,0.18); }
+
+.btn-ghost { background:rgba(255,255,255,0.12); color:var(--white); border:1px solid rgba(255,255,255,0.3); backdrop-filter:blur(8px); }
+.btn-ghost:hover { background:rgba(255,255,255,0.2); border-color:rgba(255,255,255,0.6); }
+
+.btn-teal { background:var(--teal); color:var(--white); }
+.btn-teal:hover { background:var(--teal-d); box-shadow:0 8px 24px rgba(26,122,110,0.3); }
+
+.btn-outline-teal { background:transparent; color:var(--teal); border:1.5px solid var(--teal); }
+.btn-outline-teal:hover { background:var(--teal-xl); }
+
+.btn-sm { padding:9px 18px; font-size:13px; }
+.btn svg { width:16px; height:16px; }
+
+/* ══════════════════════════════════════
+   SECTION CHROME
+══════════════════════════════════════ */
+.eyebrow {
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:11px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--teal); margin-bottom:14px;
+}
+.eyebrow::before { content:''; width:24px; height:1.5px; background:var(--teal); border-radius:2px; }
+
+.section-title { font-size:clamp(30px,3.8vw,50px); font-weight:700; line-height:1.1; color:var(--ink); }
+.section-sub { font-size:16px; font-weight:300; color:var(--gray); line-height:1.75; margin-top:14px; max-width:480px; }
+
+.sec-head { display:flex; align-items:flex-end; justify-content:space-between; gap:32px; margin-bottom:52px; flex-wrap:wrap; }
+.sec-head-left { }
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+.hero {
+  min-height:100vh; position:relative;
+  display:flex; align-items:center;
+  overflow:hidden;
+  background:linear-gradient(140deg, #0a3d37 0%, #145f56 40%, #1a7a6e 70%, #249e8f 100%);
+}
+.hero-noise {
+  position:absolute; inset:0; z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:0.6;
+}
+.hero-geo {
+  position:absolute; inset:0; z-index:0;
+  background:
+    radial-gradient(ellipse 60% 70% at 90% 10%, rgba(255,255,255,0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 10% 90%, rgba(0,0,0,0.12) 0%, transparent 60%);
+}
+/* Decorative ring */
+.hero-ring {
+  position:absolute; right:-10%; top:50%; transform:translateY(-50%);
+  width:min(700px,80vw); height:min(700px,80vw);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:50%; z-index:0;
+}
+.hero-ring::after {
+  content:''; position:absolute; inset:60px;
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:50%;
+}
+
+.hero-inner { position:relative; z-index:1; padding:120px 7% 80px; width:100%; }
+.hero-content { max-width:680px; }
+
+.hero-badge {
+  display:inline-flex; align-items:center; gap:10px;
+  background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2);
+  border-radius:100px; padding:7px 18px;
+  font-size:11.5px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;
+  color:rgba(255,255,255,0.9); margin-bottom:32px;
+  animation:fadeUp .8s both;
+}
+.hero-badge-dot { width:7px; height:7px; background:#6ee7df; border-radius:50%; animation:blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero h1 {
+  font-size:clamp(48px,6.5vw,84px); font-weight:700; line-height:1.04;
+  color:var(--white); margin-bottom:24px;
+  animation:fadeUp .8s .1s both;
+}
+.hero h1 em { font-style:italic; color:rgba(255,255,255,0.65); }
+
+.hero-desc {
+  font-size:17px; font-weight:300; line-height:1.8;
+  color:rgba(255,255,255,0.75); max-width:520px;
+  margin-bottom:44px; animation:fadeUp .8s .2s both;
+}
+
+.hero-actions { display:flex; gap:14px; flex-wrap:wrap; animation:fadeUp .8s .3s both; }
+
+/* Floating stat cards */
+.hero-cards {
+  position:absolute; right:6%; bottom:60px; z-index:1;
+  display:flex; flex-direction:column; gap:12px;
+  animation:fadeIn 1s .5s both;
+}
+.hero-card {
+  display:flex; align-items:center; gap:14px;
+  background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15);
+  border-radius:14px; padding:16px 22px;
+  backdrop-filter:blur(16px);
+  min-width:220px;
+}
+.hero-card-icon {
+  width:40px; height:40px; border-radius:10px;
+  background:rgba(255,255,255,0.15);
+  display:flex; align-items:center; justify-content:center;
+}
+.hero-card-icon svg { width:20px; height:20px; stroke:rgba(255,255,255,0.9); }
+.hero-card-text strong { display:block; font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:700; color:var(--white); line-height:1; }
+.hero-card-text span { font-size:11px; font-weight:500; color:rgba(255,255,255,0.6); text-transform:uppercase; letter-spacing:0.08em; }
+
+.hero-scroll {
+  position:absolute; bottom:32px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  color:rgba(255,255,255,0.45); font-size:10px; letter-spacing:0.15em; text-transform:uppercase;
+  font-weight:500; z-index:1; animation:fadeIn 1.2s .8s both;
+}
+.hero-scroll-line { width:1px; height:40px; background:linear-gradient(to bottom,rgba(255,255,255,0.5),transparent); animation:scroll-tick 1.8s ease infinite; }
+@keyframes scroll-tick {
+  0%{transform:scaleY(0);transform-origin:top}
+  49%{transform:scaleY(1);transform-origin:top}
+  50%{transform-origin:bottom}
+  100%{transform:scaleY(0);transform-origin:bottom}
+}
+
+/* ══════════════════════════════════════
+   PROPERTY CARDS
+══════════════════════════════════════ */
+.prop-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:24px; }
+
+.prop-card {
+  background:var(--white); border-radius:var(--r-lg);
+  box-shadow:var(--sh-sm); overflow:hidden;
+  transition:transform var(--t), box-shadow var(--t);
+  cursor:pointer; border:1px solid var(--border-g);
+}
+.prop-card:hover { transform:translateY(-5px); box-shadow:var(--sh-lg); }
+.prop-card:hover .prop-thumb img { transform:scale(1.05); }
+
+.prop-thumb { position:relative; height:230px; overflow:hidden; }
+.prop-thumb img { width:100%; height:100%; object-fit:cover; transition:transform .5s var(--ease); }
+
+.prop-thumb-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(12,40,36,0.55) 0%, transparent 50%);
+}
+
+.prop-tag {
+  position:absolute; top:14px; left:14px;
+  display:inline-flex; align-items:center; gap:6px;
+  padding:5px 12px; border-radius:7px;
+  font-size:11px; font-weight:600; letter-spacing:0.07em; text-transform:uppercase;
+  backdrop-filter:blur(8px);
+}
+.prop-tag.venta { background:rgba(26,122,110,0.9); color:var(--white); }
+.prop-tag.alquiler { background:rgba(58,74,90,0.9); color:var(--white); }
+.prop-tag svg { width:11px; height:11px; stroke:currentColor; }
+
+.prop-actions-overlay {
+  position:absolute; bottom:14px; right:14px;
+  display:flex; gap:8px;
+}
+.prop-action-btn {
+  width:36px; height:36px; border-radius:9px; border:none;
+  background:rgba(255,255,255,0.92); backdrop-filter:blur(8px);
+  display:flex; align-items:center; justify-content:center;
+  transition:var(--t); color:var(--gray-d);
+}
+.prop-action-btn:hover { background:var(--white); transform:scale(1.08); }
+.prop-action-btn.saved { color:var(--teal); }
+.prop-action-btn svg { width:16px; height:16px; stroke:currentColor; fill:none; }
+.prop-action-btn.saved svg { fill:var(--teal); }
+
+.prop-body { padding:22px 24px 24px; }
+
+.prop-price {
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px; font-weight:700; color:var(--teal-d); line-height:1; margin-bottom:10px;
+}
+.prop-price-sub { font-size:12px; font-weight:400; color:var(--gray); margin-left:6px; vertical-align:middle; font-family:'Outfit',sans-serif; }
+
+.prop-name { font-size:14.5px; font-weight:500; color:var(--ink); line-height:1.45; margin-bottom:8px; }
+
+.prop-loc {
+  display:flex; align-items:center; gap:6px;
+  font-size:12.5px; color:var(--gray); margin-bottom:18px;
+}
+.prop-loc svg { width:13px; height:13px; stroke:var(--teal-l); flex-shrink:0; }
+
+.prop-divider { height:1px; background:var(--gray-l); margin-bottom:16px; }
+
+.prop-feats { display:flex; gap:0; }
+.prop-feat {
+  flex:1; display:flex; align-items:center; gap:7px;
+  font-size:12.5px; font-weight:500; color:var(--gray-d);
+  border-right:1px solid var(--gray-l);
+  padding:0 12px 0 0; margin-right:12px;
+}
+.prop-feat:first-child { padding-left:0; }
+.prop-feat:last-child { border-right:none; }
+.prop-feat svg { width:14px; height:14px; stroke:var(--teal); fill:none; flex-shrink:0; }
+
+/* ══════════════════════════════════════
+   FEATURED SECTION
+══════════════════════════════════════ */
+.featured-sec { padding:96px 7%; background:var(--gray-ll); }
+
+/* ══════════════════════════════════════
+   STATS / COUNT-UP
+══════════════════════════════════════ */
+.stats-sec {
+  padding:88px 7%;
+  background:linear-gradient(135deg,#0a3d37,#1a7a6e);
+  position:relative; overflow:hidden;
+}
+.stats-sec::before {
+  content:''; position:absolute; inset:0;
+  background:repeating-linear-gradient(60deg,transparent,transparent 80px,rgba(255,255,255,0.015) 80px,rgba(255,255,255,0.015) 81px);
+}
+.stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; }
+.stat-item { padding:0 48px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); }
+.stat-item:first-child { padding-left:0; }
+.stat-item:last-child { border-right:none; padding-right:0; }
+
+.stat-icon-wrap {
+  width:54px; height:54px; margin:0 auto 20px;
+  background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.15);
+  border-radius:15px; display:flex; align-items:center; justify-content:center;
+}
+.stat-icon-wrap svg { width:24px; height:24px; stroke:rgba(255,255,255,0.85); fill:none; }
+
+.stat-num {
+  font-family:'Cormorant Garamond',serif;
+  font-size:58px; font-weight:700; color:var(--white); line-height:1; margin-bottom:8px;
+}
+.stat-lbl { font-size:12px; font-weight:500; color:rgba(255,255,255,0.55); letter-spacing:0.1em; text-transform:uppercase; }
+
+/* ══════════════════════════════════════
+   ABOUT
+══════════════════════════════════════ */
+.about-sec { padding:96px 7%; background:var(--white); }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:88px; align-items:center; }
+
+.about-visual { position:relative; }
+.about-img-main {
+  width:78%; margin-left:auto;
+  height:460px; object-fit:cover;
+  border-radius:var(--r-xl);
+  box-shadow:var(--sh-lg);
+  position:relative; z-index:1;
+}
+.about-accent-block {
+  position:absolute; left:0; bottom:40px;
+  width:52%; height:52%;
+  background:var(--teal-xl);
+  border-radius:var(--r-xl);
+  z-index:0;
+}
+.about-badge {
+  position:absolute; left:16px; bottom:80px; z-index:2;
+  background:var(--teal); color:var(--white);
+  border-radius:14px; padding:18px 22px;
+  box-shadow:var(--sh-lg);
+}
+.about-badge-year { font-family:'Cormorant Garamond',serif; font-size:38px; font-weight:700; line-height:1; }
+.about-badge-lbl { font-size:10.5px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; opacity:0.75; margin-top:4px; }
+
+.about-text .section-sub { max-width:100%; }
+.about-list { list-style:none; margin-top:32px; display:flex; flex-direction:column; gap:15px; }
+.about-list li { display:flex; align-items:flex-start; gap:13px; font-size:15px; color:var(--gray-d); line-height:1.55; }
+.about-check { width:22px; height:22px; min-width:22px; background:var(--teal-xl); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+.about-check svg { width:12px; height:12px; stroke:var(--teal); fill:none; }
+
+/* ══════════════════════════════════════
+   TESTIMONIALS
+══════════════════════════════════════ */
+.testi-sec { padding:96px 7%; background:var(--gray-ll); }
+.testi-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px; }
+
+.testi-card {
+  background:var(--white); border-radius:var(--r-lg); padding:32px;
+  box-shadow:var(--sh-sm); border:1px solid var(--border-g);
+  position:relative; overflow:hidden;
+  transition:transform var(--t), box-shadow var(--t);
+}
+.testi-card:hover { transform:translateY(-4px); box-shadow:var(--sh-md); }
+.testi-quote-mark {
+  position:absolute; top:-8px; right:20px;
+  font-family:'Cormorant Garamond',serif; font-size:110px; font-weight:700;
+  color:var(--teal-xl); line-height:1; pointer-events:none; user-select:none;
+}
+.testi-stars { display:flex; gap:3px; margin-bottom:18px; }
+.testi-stars svg { width:14px; height:14px; }
+.star-filled { fill:#f5a623; stroke:none; }
+.star-empty { fill:none; stroke:#d0d5dc; }
+.testi-text { font-size:14.5px; color:var(--gray-d); line-height:1.8; font-weight:300; font-style:italic; margin-bottom:24px; position:relative; }
+.testi-sep { height:1px; background:var(--gray-l); margin-bottom:18px; }
+.testi-author { display:flex; align-items:center; gap:12px; }
+.testi-avatar {
+  width:42px; height:42px; border-radius:50%; flex-shrink:0;
+  background:linear-gradient(135deg,var(--teal-xl),#c8eae6);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Cormorant Garamond',serif; font-size:19px; font-weight:700; color:var(--teal);
+}
+.testi-name { font-size:14px; font-weight:600; color:var(--ink); }
+.testi-role { font-size:12px; color:var(--gray); margin-top:2px; }
+
+/* ══════════════════════════════════════
+   INSTAGRAM
+══════════════════════════════════════ */
+.ig-sec { padding:96px 7%; background:var(--white); }
+.ig-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.ig-cell { aspect-ratio:1; border-radius:var(--r); overflow:hidden; position:relative; cursor:pointer; }
+.ig-cell img { width:100%; height:100%; object-fit:cover; transition:transform .45s var(--ease); }
+.ig-cell:hover img { transform:scale(1.07); }
+.ig-hover {
+  position:absolute; inset:0;
+  background:rgba(18,87,77,0.78);
+  opacity:0; transition:opacity var(--t);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+}
+.ig-cell:hover .ig-hover { opacity:1; }
+.ig-hover-stat { display:flex; align-items:center; gap:6px; color:var(--white); font-size:13px; font-weight:600; }
+.ig-hover-stat svg { width:16px; height:16px; stroke:var(--white); fill:none; }
+.ig-handle { display:flex; align-items:center; gap:8px; }
+.ig-handle svg { width:18px; height:18px; stroke:var(--teal); fill:none; }
+
+/* ══════════════════════════════════════
+   PAGE HEADER (inner pages)
+══════════════════════════════════════ */
+.page-hdr {
+  padding:140px 7% 72px;
+  background:linear-gradient(140deg,#0a3d37,#1a7a6e);
+  position:relative; overflow:hidden;
+}
+.page-hdr::after {
+  content:''; position:absolute; inset:0;
+  background:repeating-linear-gradient(60deg,transparent,transparent 80px,rgba(255,255,255,0.015) 80px,rgba(255,255,255,0.015) 81px);
+}
+.page-hdr-inner { position:relative; z-index:1; }
+.page-hdr .eyebrow { color:rgba(255,255,255,0.6); }
+.page-hdr .eyebrow::before { background:rgba(255,255,255,0.4); }
+.page-hdr h1 { font-size:clamp(34px,4.5vw,58px); color:var(--white); margin-top:10px; }
+.page-hdr p { font-size:16px; color:rgba(255,255,255,0.7); margin-top:14px; font-weight:300; max-width:560px; }
+
+/* ══════════════════════════════════════
+   FILTERS BAR
+══════════════════════════════════════ */
+.filters-wrap {
+  background:var(--white); padding:20px 7%;
+  border-bottom:1px solid var(--border-g);
+  position:sticky; top:72px; z-index:100;
+  box-shadow:0 2px 12px rgba(0,0,0,0.04);
+}
+.filters-row { display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap; }
+
+.f-group { display:flex; flex-direction:column; gap:5px; }
+.f-group label { font-size:10.5px; font-weight:600; color:var(--gray); text-transform:uppercase; letter-spacing:0.1em; }
+.f-sel {
+  height:40px; padding:0 34px 0 13px; border-radius:8px;
+  border:1.5px solid var(--border-g); background:var(--white);
+  font-family:'Outfit',sans-serif; font-size:13.5px; color:var(--ink);
+  appearance:none; cursor:pointer; min-width:148px;
+  background-image:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7b8d' stroke-width='2' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 10px center;
+  transition:border-color var(--t), box-shadow var(--t);
+}
+.f-sel:focus { outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(26,122,110,0.1); }
+
+.f-btn {
+  height:40px; padding:0 24px; border-radius:8px; border:none;
+  background:var(--teal); color:var(--white);
+  font-family:'Outfit',sans-serif; font-size:13.5px; font-weight:600;
+  display:flex; align-items:center; gap:8px; cursor:pointer;
+  transition:background var(--t), box-shadow var(--t);
+  align-self:flex-end;
+}
+.f-btn:hover { background:var(--teal-d); box-shadow:0 4px 16px rgba(26,122,110,0.25); }
+.f-btn svg { width:15px; height:15px; stroke:var(--white); fill:none; }
+
+.f-reset {
+  height:40px; padding:0 18px; border-radius:8px;
+  border:1.5px solid var(--border-g); background:transparent;
+  font-family:'Outfit',sans-serif; font-size:13px; font-weight:500; color:var(--gray);
+  display:flex; align-items:center; gap:6px; cursor:pointer; align-self:flex-end;
+  transition:var(--t);
+}
+.f-reset:hover { border-color:var(--gray); color:var(--ink); }
+.f-reset svg { width:14px; height:14px; stroke:currentColor; }
+
+/* ══════════════════════════════════════
+   PROPERTIES PAGE
+══════════════════════════════════════ */
+.props-page-body { padding:40px 7% 96px; background:var(--gray-ll); }
+.props-toolbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:28px; gap:16px; flex-wrap:wrap; }
+.props-count-txt { font-size:13.5px; color:var(--gray); }
+.props-count-txt strong { color:var(--ink); font-weight:600; }
+
+.view-btns { display:flex; gap:4px; }
+.vbtn {
+  width:36px; height:36px; border-radius:8px; border:1.5px solid var(--border-g);
+  background:var(--white); display:flex; align-items:center; justify-content:center;
+  cursor:pointer; color:var(--gray); transition:var(--t);
+}
+.vbtn svg { width:15px; height:15px; stroke:currentColor; fill:none; }
+.vbtn.on { border-color:var(--teal); background:var(--teal-xl); color:var(--teal); }
+
+.no-results-box { text-align:center; padding:80px 20px; color:var(--gray); }
+.no-results-box svg { width:48px; height:48px; stroke:var(--gray-l); fill:none; margin:0 auto 16px; }
+.no-results-box h3 { font-size:20px; color:var(--ink); margin-bottom:8px; }
+.no-results-box p { font-size:14px; }
+
+/* ══════════════════════════════════════
+   TASACIONES
+══════════════════════════════════════ */
+.tas-sec { padding:80px 7% 96px; background:var(--white); }
+.tas-grid { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:start; }
+
+/* Form card */
+.form-card { background:var(--white); border-radius:var(--r-xl); padding:48px; border:1px solid var(--border-g); box-shadow:var(--sh-md); }
+.form-card-title { font-size:26px; font-weight:700; margin-bottom:6px; color:var(--ink); }
+.form-card-sub { font-size:14px; color:var(--gray); line-height:1.65; margin-bottom:32px; }
+
+.fg { margin-bottom:20px; }
+.fg label { display:block; font-size:12px; font-weight:600; color:var(--gray-d); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:7px; }
+.fg input, .fg select, .fg textarea {
+  width:100%; height:44px; padding:0 14px;
+  border:1.5px solid var(--border-g); border-radius:9px;
+  font-family:'Outfit',sans-serif; font-size:14px; color:var(--ink);
+  background:var(--white); transition:border-color var(--t), box-shadow var(--t);
+}
+.fg textarea { height:112px; padding:12px 14px; resize:vertical; }
+.fg select { appearance:none; background-image:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7b8d' stroke-width='2' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; padding-right:36px; cursor:pointer; }
+.fg input:focus, .fg select:focus, .fg textarea:focus { outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(26,122,110,0.1); }
+.fg-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+
+.submit-btn {
+  width:100%; height:50px; border:none; border-radius:10px;
+  background:var(--teal); color:var(--white);
+  font-family:'Outfit',sans-serif; font-size:15px; font-weight:600;
+  cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px;
+  transition:background var(--t), transform var(--t), box-shadow var(--t);
+}
+.submit-btn:hover { background:var(--teal-d); transform:translateY(-2px); box-shadow:0 8px 24px rgba(26,122,110,0.3); }
+.submit-btn svg { width:18px; height:18px; stroke:currentColor; fill:none; }
+.form-note { font-size:12px; color:var(--gray); text-align:center; margin-top:10px; display:flex; align-items:center; justify-content:center; gap:5px; }
+.form-note svg { width:13px; height:13px; stroke:var(--gray); fill:none; }
+
+/* Tas info */
+.tas-info { }
+.tas-info-card {
+  display:flex; gap:18px; align-items:flex-start;
+  background:var(--gray-ll); border-radius:var(--r); padding:24px; margin-bottom:14px;
+  border:1px solid var(--border-g);
+  transition:box-shadow var(--t), transform var(--t);
+}
+.tas-info-card:hover { box-shadow:var(--sh-sm); transform:translateX(4px); }
+.tas-info-icon {
+  width:50px; height:50px; min-width:50px; border-radius:13px;
+  background:var(--teal-xl); display:flex; align-items:center; justify-content:center;
+}
+.tas-info-icon svg { width:22px; height:22px; stroke:var(--teal); fill:none; }
+.tas-info-card h4 { font-size:15px; font-weight:600; color:var(--ink); margin-bottom:5px; font-family:'Outfit',sans-serif; }
+.tas-info-card p { font-size:13.5px; color:var(--gray); line-height:1.6; }
+
+.process-title { font-size:16px; font-weight:600; color:var(--ink); margin:32px 0 20px; font-family:'Outfit',sans-serif; }
+.process-step { display:flex; gap:18px; margin-bottom:22px; align-items:flex-start; }
+.step-num {
+  width:34px; height:34px; min-width:34px; border-radius:50%;
+  background:var(--teal); color:var(--white);
+  font-size:13px; font-weight:700;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.step-body h5 { font-size:14.5px; font-weight:600; color:var(--ink); margin-bottom:3px; font-family:'Outfit',sans-serif; }
+.step-body p { font-size:13px; color:var(--gray); line-height:1.6; }
+
+/* ══════════════════════════════════════
+   CONTACTO
+══════════════════════════════════════ */
+.contact-sec { padding:80px 7% 96px; }
+.contact-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:72px; align-items:start; }
+
+.contact-info { }
+.contact-block { display:flex; gap:16px; padding:24px 0; border-bottom:1px solid var(--border-g); }
+.contact-block:first-child { padding-top:0; }
+.contact-block:last-child { border-bottom:none; }
+.contact-ico {
+  width:46px; height:46px; min-width:46px; border-radius:12px;
+  background:var(--teal-xl); display:flex; align-items:center; justify-content:center;
+}
+.contact-ico svg { width:20px; height:20px; stroke:var(--teal); fill:none; }
+.contact-label { font-size:10.5px; font-weight:600; color:var(--gray); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:5px; }
+.contact-val { font-size:15.5px; font-weight:500; color:var(--ink); line-height:1.55; }
+
+.map-block {
+  margin-top:28px; height:240px; border-radius:var(--r-lg); overflow:hidden;
+  background:linear-gradient(135deg,var(--teal-xl),#cde9e5);
+  position:relative; display:flex; align-items:center; justify-content:center;
+  border:1px solid var(--border-g);
+}
+.map-pin-wrap { text-align:center; }
+.map-pin-icon { display:flex; justify-content:center; margin-bottom:10px; animation:pin-bob 2s ease infinite; }
+.map-pin-icon svg { width:44px; height:44px; stroke:var(--teal-d); fill:rgba(26,122,110,0.15); }
+@keyframes pin-bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.map-pin-lbl { font-size:13px; font-weight:600; color:var(--teal-d); background:var(--white); padding:8px 18px; border-radius:100px; box-shadow:var(--sh-sm); }
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer { background:#0c2e28; padding:64px 7% 30px; }
+.foot-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; margin-bottom:48px; }
+
+.foot-brand-name { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:700; color:var(--white); }
+.foot-brand-tag { font-size:10px; color:var(--teal-l); text-transform:uppercase; letter-spacing:0.18em; margin-top:2px; margin-bottom:14px; }
+.foot-brand-desc { font-size:13px; color:rgba(255,255,255,0.45); line-height:1.75; max-width:270px; }
+
+.foot-socials { display:flex; gap:8px; margin-top:22px; }
+.foot-social {
+  width:36px; height:36px; border-radius:9px;
+  border:1px solid rgba(255,255,255,0.1);
+  background:rgba(255,255,255,0.06);
+  display:flex; align-items:center; justify-content:center;
+  color:rgba(255,255,255,0.55); cursor:pointer;
+  transition:var(--t);
+}
+.foot-social:hover { background:var(--teal); border-color:var(--teal); color:var(--white); transform:translateY(-2px); }
+.foot-social svg { width:16px; height:16px; stroke:currentColor; fill:none; }
+
+.foot-col h5 { font-size:10.5px; font-weight:600; color:rgba(255,255,255,0.85); text-transform:uppercase; letter-spacing:0.14em; margin-bottom:18px; }
+.foot-col ul { list-style:none; }
+.foot-col li { margin-bottom:11px; }
+.foot-col a { font-size:13px; color:rgba(255,255,255,0.45); cursor:pointer; transition:color .2s; }
+.foot-col a:hover { color:var(--teal-l); }
+
+.foot-bottom { border-top:1px solid rgba(255,255,255,0.07); padding-top:24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+.foot-bottom span { font-size:12px; color:rgba(255,255,255,0.28); }
+
+/* ══════════════════════════════════════
+   WA FLOAT
+══════════════════════════════════════ */
+.wa-btn {
+  position:fixed; bottom:28px; right:28px; z-index:800;
+  width:54px; height:54px; border-radius:50%;
+  background:#25d366;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 20px rgba(37,211,102,0.45);
+  transition:transform var(--t), box-shadow var(--t);
+  cursor:pointer;
+}
+.wa-btn:hover { transform:scale(1.1); box-shadow:0 6px 30px rgba(37,211,102,0.55); }
+.wa-btn svg { width:26px; height:26px; fill:var(--white); }
+
+/* ══════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════ */
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:none} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+.rev { opacity:0; transform:translateY(28px); transition:opacity .65s var(--ease),transform .65s var(--ease); }
+.rev.vis { opacity:1; transform:none; }
+.rev-d1 { transition-delay:.1s }
+.rev-d2 { transition-delay:.2s }
+.rev-d3 { transition-delay:.3s }
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media(max-width:900px){
+  .stats-grid { grid-template-columns:repeat(2,1fr); gap:32px; }
+  .stat-item { border-right:none; border-bottom:1px solid rgba(255,255,255,0.1); padding:0 0 32px; }
+  .stat-item:nth-child(3),.stat-item:nth-child(4) { border-bottom:none; }
+  .about-grid,.tas-grid,.contact-grid { grid-template-columns:1fr; gap:48px; }
+  .ig-grid { grid-template-columns:repeat(2,1fr); }
+  .hero-cards { display:none; }
+  .foot-grid { grid-template-columns:1fr 1fr; gap:36px; }
+}
+@media(max-width:600px){
+  #nav { padding:0 5%; }
+  .nav-menu { display:none; flex-direction:column; position:absolute; top:72px; left:0; right:0; background:var(--white); border-bottom:1px solid var(--border-g); padding:12px 5%; gap:2px; box-shadow:0 8px 20px rgba(0,0,0,0.06); }
+  .nav-menu.open { display:flex; }
+  .nav-burger { display:flex; }
+  .prop-grid { grid-template-columns:1fr; }
+  .fg-row { grid-template-columns:1fr; }
+  .foot-grid { grid-template-columns:1fr; gap:32px; }
+  .about-img-main { width:100%; }
+  .hero-inner { padding:110px 5% 72px; }
+  section, .featured-sec, .stats-sec, .about-sec, .testi-sec, .ig-sec, .tas-sec, .contact-sec { padding-left:5%; padding-right:5%; }
+  .page-hdr { padding:130px 5% 60px; }
+  .filters-wrap { padding:16px 5%; }
+  .props-page-body { padding:32px 5% 80px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-brand" onclick="go('home')">
+    <!-- Logo mark SVG -->
+    <svg class="brand-mark" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="15" height="34" rx="4" fill="url(#g1)"/>
+      <rect x="19" y="2" width="8" height="34" rx="3" fill="url(#g2)"/>
+      <ellipse cx="27" cy="12" rx="9" ry="10" fill="url(#g2)"/>
+      <defs>
+        <linearGradient id="g1" x1="2" y1="2" x2="17" y2="36" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#2ab59f"/>
+          <stop offset="100%" stop-color="#12574d"/>
+        </linearGradient>
+        <linearGradient id="g2" x1="19" y1="2" x2="36" y2="22" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#9ab0ba"/>
+          <stop offset="100%" stop-color="#637585"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="brand-text">
+      <strong>Caramello</strong>
+      <span>Propiedades</span>
+    </div>
+  </div>
+
+  <ul class="nav-menu" id="navMenu">
+    <li><a id="n-home"       onclick="go('home')"        class="active">Inicio</a></li>
+    <li><a id="n-props"      onclick="go('propiedades')">Propiedades</a></li>
+    <li><a id="n-tas"        onclick="go('tasaciones')">Tasaciones</a></li>
+    <li><a id="n-contact"    onclick="go('contacto')">Contacto</a></li>
+    <li>
+      <button class="nav-cta btn" onclick="go('contacto')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Consultanos
+      </button>
+    </li>
+  </ul>
+  <button class="nav-burger" id="burger" onclick="toggleBurger()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- WA FLOAT -->
+<div class="wa-btn" onclick="window.open('https://wa.me/5492236000000')" title="WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 2C8.27 2 2 8.27 2 16c0 2.44.65 4.73 1.78 6.72L2 30l7.5-1.75A13.9 13.9 0 0016 30c7.73 0 14-6.27 14-14S23.73 2 16 2zm0 25.5c-2.22 0-4.3-.6-6.1-1.64l-.44-.26-4.44 1.04 1.06-4.32-.28-.46A11.43 11.43 0 014.5 16C4.5 9.6 9.6 4.5 16 4.5S27.5 9.6 27.5 16 22.4 27.5 16 27.5zm6.27-8.57c-.34-.17-2.02-1-2.34-1.1-.31-.12-.54-.17-.77.17-.23.34-.88 1.1-1.08 1.33-.2.23-.4.26-.74.09-.34-.17-1.44-.53-2.75-1.7-1.02-.9-1.7-2.02-1.9-2.36-.2-.34-.02-.52.15-.69.15-.15.34-.4.52-.6.17-.2.23-.34.34-.57.12-.23.06-.43-.02-.6-.09-.17-.77-1.87-1.06-2.56-.28-.67-.56-.58-.77-.59h-.65c-.23 0-.6.09-.92.43-.31.34-1.2 1.17-1.2 2.85s1.23 3.3 1.4 3.53c.17.23 2.42 3.7 5.86 5.19.82.35 1.46.56 1.96.72.82.26 1.57.22 2.16.13.66-.1 2.02-.83 2.31-1.62.28-.8.28-1.48.2-1.62-.09-.14-.31-.23-.65-.4z"/>
+  </svg>
+</div>
+
+<!-- ═══════════════════════════════ HOME ═══════════════════════════════ -->
+<div class="page active" id="pg-home">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-noise"></div>
+    <div class="hero-geo"></div>
+    <div class="hero-ring"></div>
+
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Desde 1998 en Mar del Plata
+        </div>
+        <h1>Tu próxima<br><em>propiedad</em><br>te espera aquí.</h1>
+        <p class="hero-desc">Más de 27 años conectando familias con sus hogares. Compra, venta y alquiler con el respaldo de la inmobiliaria de confianza en Mar del Plata.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="go('propiedades')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Ver propiedades
+          </button>
+          <button class="btn btn-ghost" onclick="go('tasaciones')">
+            Tasar mi propiedad
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stat cards -->
+    <div class="hero-cards">
+      <div class="hero-card">
+        <div class="hero-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="hero-card-text">
+          <strong>+1.200</strong>
+          <span>Propiedades vendidas</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="hero-card-text">
+          <strong>850+</strong>
+          <span>Familias asesoradas</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="hero-card-text">
+          <strong>98%</strong>
+          <span>Satisfacción</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      Scroll
+    </div>
+  </div>
+
+  <!-- FEATURED -->
+  <section class="featured-sec">
+    <div class="sec-head rev">
+      <div class="sec-head-left">
+        <div class="eyebrow">Destacadas</div>
+        <h2 class="section-title">Propiedades<br>seleccionadas</h2>
+        <p class="section-sub">Una curaduría de las mejores oportunidades del mercado marplatense.</p>
+      </div>
+      <button class="btn btn-outline-teal btn-sm" onclick="go('propiedades')">
+        Ver catálogo completo
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+    <div class="prop-grid" id="feat-grid"></div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-sec">
+    <div class="stats-grid">
+      <div class="stat-item rev">
+        <div class="stat-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="stat-num" data-to="1200">0</div>
+        <div class="stat-lbl">Propiedades vendidas</div>
+      </div>
+      <div class="stat-item rev rev-d1">
+        <div class="stat-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="stat-num" data-to="850">0</div>
+        <div class="stat-lbl">Familias asesoradas</div>
+      </div>
+      <div class="stat-item rev rev-d2">
+        <div class="stat-icon-wrap">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="stat-num" data-to="27">0</div>
+        <div class="stat-lbl">Años de trayectoria</div>
+      </div>
+      <div class="stat-item rev rev-d3">
+        <div class="stat-icon-wrap">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="stat-num" data-to="98">0</div>
+        <div class="stat-lbl">% Satisfacción</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-sec">
+    <div class="about-grid">
+      <div class="about-visual rev">
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80" alt="Caramello Propiedades" class="about-img-main">
+        <div class="about-accent-block"></div>
+        <div class="about-badge">
+          <div class="about-badge-year">1998</div>
+          <div class="about-badge-lbl">Fundada en</div>
+        </div>
+      </div>
+      <div class="about-text rev rev-d1">
+        <div class="eyebrow">Quiénes somos</div>
+        <h2 class="section-title">La inmobiliaria que conoce Mar del Plata</h2>
+        <p class="section-sub">Desde 1998 somos parte del mercado inmobiliario marplatense, acompañando a cientos de familias en una de las decisiones más importantes de su vida.</p>
+        <ul class="about-list">
+          <li>
+            <div class="about-check"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            Atención personalizada y transparente en cada operación
+          </li>
+          <li>
+            <div class="about-check"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            Profundo conocimiento del mercado local y sus barrios
+          </li>
+          <li>
+            <div class="about-check"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            Equipo de profesionales matriculados y con experiencia
+          </li>
+          <li>
+            <div class="about-check"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            Gestión legal y notarial integrada para mayor comodidad
+          </li>
+          <li>
+            <div class="about-check"><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            Oficina en Sarmiento 2888, en el corazón de la ciudad
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testi-sec">
+    <div class="sec-head rev">
+      <div class="sec-head-left">
+        <div class="eyebrow">Testimonios</div>
+        <h2 class="section-title">Lo que dicen<br>nuestros clientes</h2>
+      </div>
+    </div>
+    <div class="testi-grid" id="testi-grid"></div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="ig-sec">
+    <div class="sec-head rev">
+      <div class="sec-head-left">
+        <div class="eyebrow">Redes sociales</div>
+        <h2 class="section-title">Seguinos en<br>Instagram</h2>
+        <p class="section-sub">Novedades, propiedades y consejos del mercado inmobiliario marplatense.</p>
+      </div>
+      <a href="https://instagram.com/caramellopropiedades" target="_blank" class="btn btn-outline-teal btn-sm">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        @caramellopropiedades
+      </a>
+    </div>
+    <div class="ig-grid rev" id="ig-grid"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand-name">Caramello</div>
+        <div class="foot-brand-tag">Propiedades · Mar del Plata</div>
+        <p class="foot-brand-desc">La inmobiliaria de confianza desde 1998. Compra, venta y alquiler con profesionalismo y dedicación en Mar del Plata.</p>
+        <div class="foot-socials">
+          <div class="foot-social"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></div>
+          <div class="foot-social"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+          <div class="foot-social" onclick="window.open('https://wa.me/5492236000000')"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Servicios</h5>
+        <ul>
+          <li><a onclick="go('propiedades')">Venta</a></li>
+          <li><a onclick="go('propiedades')">Alquiler</a></li>
+          <li><a onclick="go('tasaciones')">Tasaciones</a></li>
+          <li><a onclick="go('contacto')">Asesoramiento</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Zonas</h5>
+        <ul>
+          <li><a>Centro</a></li>
+          <li><a>Puerto</a></li>
+          <li><a>Punta Mogotes</a></li>
+          <li><a>Los Troncos</a></li>
+          <li><a>Güemes</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Contacto</h5>
+        <ul>
+          <li><a>Sarmiento 2888, MdP</a></li>
+          <li><a>(0223) XXX-XXXX</a></li>
+          <li><a>info@caramello.com</a></li>
+          <li><a>Lun–Vie 9 a 18 hs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 Caramello Propiedades · Sarmiento 2888, Mar del Plata</span>
+      <span>Matrícula CMCPBA N° XXXXX</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════ PROPIEDADES ═══════════════════════════════ -->
+<div class="page" id="pg-propiedades">
+  <div class="page-hdr">
+    <div class="page-hdr-inner">
+      <div class="eyebrow">Catálogo completo</div>
+      <h1>Nuestras Propiedades</h1>
+      <p>Encontrá la propiedad ideal con nuestros filtros de búsqueda avanzados.</p>
+    </div>
+  </div>
+
+  <div class="filters-wrap">
+    <div class="filters-row">
+      <div class="f-group">
+        <label>Operación</label>
+        <select class="f-sel" id="fOp"><option value="">Todas</option><option value="venta">Venta</option><option value="alquiler">Alquiler</option></select>
+      </div>
+      <div class="f-group">
+        <label>Tipo</label>
+        <select class="f-sel" id="fTipo"><option value="">Todos</option><option value="departamento">Departamento</option><option value="casa">Casa</option><option value="ph">PH</option><option value="local">Local comercial</option><option value="terreno">Terreno</option></select>
+      </div>
+      <div class="f-group">
+        <label>Zona</label>
+        <select class="f-sel" id="fZona"><option value="">Todas</option><option value="centro">Centro</option><option value="puerto">Puerto</option><option value="mogotes">Punta Mogotes</option><option value="troncos">Los Troncos</option><option value="güemes">Güemes</option></select>
+      </div>
+      <div class="f-group">
+        <label>Ambientes</label>
+        <select class="f-sel" id="fAmb"><option value="">Todos</option><option value="1">1 ambiente</option><option value="2">2 ambientes</option><option value="3">3 ambientes</option><option value="4">4+ ambientes</option></select>
+      </div>
+      <div class="f-group">
+        <label>Precio máx.</label>
+        <select class="f-sel" id="fPrecio"><option value="">Sin límite</option><option value="80000">USD 80.000</option><option value="150000">USD 150.000</option><option value="250000">USD 250.000</option><option value="500000">USD 500.000</option></select>
+      </div>
+      <button class="f-btn" onclick="applyFilters()">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Buscar
+      </button>
+      <button class="f-reset" onclick="resetFilters()">
+        <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+        Limpiar
+      </button>
+    </div>
+  </div>
+
+  <div class="props-page-body">
+    <div class="props-toolbar">
+      <p class="props-count-txt" id="count-txt"><strong>0</strong> propiedades encontradas</p>
+      <div class="view-btns">
+        <button class="vbtn on" id="vGrid" onclick="setView('grid')" title="Grilla">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </button>
+        <button class="vbtn" id="vList" onclick="setView('list')" title="Lista">
+          <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="prop-grid" id="props-grid"></div>
+  </div>
+
+  <footer>
+    <div class="foot-grid">
+      <div><div class="foot-brand-name">Caramello</div><div class="foot-brand-tag">Propiedades</div><p class="foot-brand-desc">Desde 1998 en Mar del Plata.</p></div>
+      <div class="foot-col"><h5>Servicios</h5><ul><li><a onclick="go('propiedades')">Venta</a></li><li><a onclick="go('propiedades')">Alquiler</a></li><li><a onclick="go('tasaciones')">Tasaciones</a></li></ul></div>
+      <div class="foot-col"><h5>Contacto</h5><ul><li><a>Sarmiento 2888</a></li><li><a>(0223) XXX-XXXX</a></li></ul></div>
+      <div class="foot-col"><h5>Redes</h5><ul><li><a>Instagram</a></li><li><a>Facebook</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2025 Caramello Propiedades</span></div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════ TASACIONES ═══════════════════════════════ -->
+<div class="page" id="pg-tasaciones">
+  <div class="page-hdr">
+    <div class="page-hdr-inner">
+      <div class="eyebrow">Servicio gratuito</div>
+      <h1>Tasaciones</h1>
+      <p>Conocé el valor real de tu propiedad con nuestros expertos en el mercado marplatense.</p>
+    </div>
+  </div>
+
+  <section class="tas-sec">
+    <div class="tas-grid">
+      <div class="form-card">
+        <h3 class="form-card-title">Solicitá tu tasación</h3>
+        <p class="form-card-sub">Completá el formulario y nos comunicamos a la brevedad para coordinar la visita.</p>
+
+        <div class="fg-row">
+          <div class="fg"><label>Nombre *</label><input type="text" placeholder="Tu nombre"></div>
+          <div class="fg"><label>Apellido *</label><input type="text" placeholder="Tu apellido"></div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Teléfono *</label><input type="tel" placeholder="0223 XXX-XXXX"></div>
+          <div class="fg"><label>Email *</label><input type="email" placeholder="tu@email.com"></div>
+        </div>
+        <div class="fg">
+          <label>Tipo de propiedad *</label>
+          <select><option>Departamento</option><option>Casa</option><option>PH</option><option>Local comercial</option><option>Terreno / Lote</option><option>Oficina</option></select>
+        </div>
+        <div class="fg"><label>Dirección *</label><input type="text" placeholder="Calle, número, piso, depto"></div>
+        <div class="fg-row">
+          <div class="fg"><label>Superficie (m²)</label><input type="number" placeholder="Ej: 75"></div>
+          <div class="fg"><label>Ambientes</label><select><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+        </div>
+        <div class="fg"><label>Información adicional</label><textarea placeholder="Estado, antigüedad, características especiales..."></textarea></div>
+
+        <button class="submit-btn" onclick="onSubmitTas()">
+          Solicitar tasación gratuita
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+        <p class="form-note">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Sin costo ni compromiso · Respondemos en 24hs hábiles
+        </p>
+      </div>
+
+      <div class="tas-info">
+        <div class="eyebrow">Por qué elegirnos</div>
+        <h2 class="section-title" style="margin-bottom:28px;">Tasaciones precisas<br>y sin compromiso</h2>
+
+        <div class="tas-info-card">
+          <div class="tas-info-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+          <div>
+            <h4>Análisis de mercado real</h4>
+            <p>Comparamos con propiedades similares vendidas recientemente para darte un valor justo y actualizado.</p>
+          </div>
+        </div>
+        <div class="tas-info-card">
+          <div class="tas-info-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <div>
+            <h4>Visita a la propiedad</h4>
+            <p>Un tasador matriculado visita el inmueble para evaluar estado, terminaciones y ubicación en detalle.</p>
+          </div>
+        </div>
+        <div class="tas-info-card">
+          <div class="tas-info-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+          <div>
+            <h4>Informe detallado</h4>
+            <p>Recibís un informe profesional con el valor estimado y el análisis del mercado en tu zona.</p>
+          </div>
+        </div>
+
+        <p class="process-title">¿Cómo funciona el proceso?</p>
+        <div class="process-step">
+          <div class="step-num">1</div>
+          <div class="step-body"><h5>Completás el formulario</h5><p>Nos contás sobre tu propiedad con los datos básicos.</p></div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">2</div>
+          <div class="step-body"><h5>Coordinamos la visita</h5><p>Te llamamos para agendar un horario cómodo para vos.</p></div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">3</div>
+          <div class="step-body"><h5>Inspeccionamos el inmueble</h5><p>Un tasador matriculado releva todas las características.</p></div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">4</div>
+          <div class="step-body"><h5>Recibís el informe</h5><p>En 48hs hábiles te entregamos el informe completo.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-grid">
+      <div><div class="foot-brand-name">Caramello</div><div class="foot-brand-tag">Propiedades</div><p class="foot-brand-desc">Desde 1998 en Mar del Plata.</p></div>
+      <div class="foot-col"><h5>Servicios</h5><ul><li><a onclick="go('propiedades')">Venta</a></li><li><a onclick="go('propiedades')">Alquiler</a></li><li><a onclick="go('tasaciones')">Tasaciones</a></li></ul></div>
+      <div class="foot-col"><h5>Contacto</h5><ul><li><a>Sarmiento 2888</a></li><li><a>(0223) XXX-XXXX</a></li></ul></div>
+      <div class="foot-col"><h5>Legal</h5><ul><li><a>Matrícula CMCPBA</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2025 Caramello Propiedades</span></div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════ CONTACTO ═══════════════════════════════ -->
+<div class="page" id="pg-contacto">
+  <div class="page-hdr">
+    <div class="page-hdr-inner">
+      <div class="eyebrow">Estamos para ayudarte</div>
+      <h1>Contacto</h1>
+      <p>Visitanos, llamanos o escribinos. Estamos a tu disposición de lunes a sábados.</p>
+    </div>
+  </div>
+
+  <section class="contact-sec">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="eyebrow" style="margin-bottom:20px;">Dónde encontrarnos</div>
+        <div class="contact-block">
+          <div class="contact-ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="contact-label">Dirección</div><div class="contact-val">Sarmiento 2888<br>Mar del Plata, Buenos Aires</div></div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.68 2 2 0 012-2.18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 6a16 16 0 006 6l.38-.38a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div><div class="contact-label">Teléfono</div><div class="contact-val">(0223) XXX-XXXX</div></div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+          <div><div class="contact-label">WhatsApp</div><div class="contact-val">+54 9 223 XXX-XXXX</div></div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-ico"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><div class="contact-label">Email</div><div class="contact-val">info@caramellopropiedades.com</div></div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><div class="contact-label">Horarios</div><div class="contact-val">Lun – Vie: 9:00 a 18:00 hs<br>Sábados: 9:00 a 13:00 hs</div></div>
+        </div>
+
+        <div class="map-block">
+          <div class="map-pin-wrap">
+            <div class="map-pin-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="map-pin-lbl">Sarmiento 2888, Mar del Plata</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3 class="form-card-title">Envianos un mensaje</h3>
+        <p class="form-card-sub">Completá el formulario y te respondemos a la brevedad.</p>
+
+        <div class="fg-row">
+          <div class="fg"><label>Nombre *</label><input type="text" placeholder="Tu nombre"></div>
+          <div class="fg"><label>Apellido *</label><input type="text" placeholder="Tu apellido"></div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Teléfono</label><input type="tel" placeholder="0223 XXX-XXXX"></div>
+          <div class="fg"><label>Email *</label><input type="email" placeholder="tu@email.com"></div>
+        </div>
+        <div class="fg">
+          <label>Asunto *</label>
+          <select>
+            <option>Consulta sobre propiedad</option>
+            <option>Quiero vender mi propiedad</option>
+            <option>Solicitar tasación</option>
+            <option>Alquiler</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="fg"><label>Mensaje *</label><textarea placeholder="Contanos en qué podemos ayudarte..."></textarea></div>
+
+        <button class="submit-btn" onclick="onSubmitContact()">
+          Enviar mensaje
+          <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-grid">
+      <div><div class="foot-brand-name">Caramello</div><div class="foot-brand-tag">Propiedades</div><p class="foot-brand-desc">Desde 1998 en Mar del Plata.</p></div>
+      <div class="foot-col"><h5>Servicios</h5><ul><li><a onclick="go('propiedades')">Venta</a></li><li><a onclick="go('propiedades')">Alquiler</a></li><li><a onclick="go('tasaciones')">Tasaciones</a></li></ul></div>
+      <div class="foot-col"><h5>Contacto</h5><ul><li><a>Sarmiento 2888, MdP</a></li><li><a>(0223) XXX-XXXX</a></li></ul></div>
+      <div class="foot-col"><h5>Redes</h5><ul><li><a>Instagram</a></li><li><a>Facebook</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2025 Caramello Propiedades · Matrícula CMCPBA</span></div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════ JS ═══════════════════════════════ -->
+<script>
+/* ── DATA ── */
+const PROPS = [
+  {id:1,title:"Departamento 2 ambientes con balcón corrido",price:"USD 82.000",priceN:82000,zone:"centro",type:"departamento",op:"venta",rooms:2,m2:52,bath:1,img:"https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=700&q=80",featured:true},
+  {id:2,title:"Casa 4 ambientes con jardín y cochera doble",price:"USD 195.000",priceN:195000,zone:"troncos",type:"casa",op:"venta",rooms:4,m2:180,bath:2,img:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=700&q=80",featured:true},
+  {id:3,title:"PH 3 ambientes con terraza — Güemes",price:"USD 125.000",priceN:125000,zone:"güemes",type:"ph",op:"venta",rooms:3,m2:90,bath:2,img:"https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=700&q=80",featured:true},
+  {id:4,title:"Departamento 1 ambiente amoblado — Centro",price:"$250.000/mes",priceN:0,zone:"centro",type:"departamento",op:"alquiler",rooms:1,m2:38,bath:1,img:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=700&q=80",featured:false},
+  {id:5,title:"Local comercial — Corrientes y Belgrano",price:"USD 280.000",priceN:280000,zone:"centro",type:"local",op:"venta",rooms:0,m2:120,bath:1,img:"https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80",featured:false},
+  {id:6,title:"Casa 5 ambientes frente al mar",price:"USD 450.000",priceN:450000,zone:"mogotes",type:"casa",op:"venta",rooms:5,m2:320,bath:3,img:"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=700&q=80",featured:true},
+  {id:7,title:"Terreno esquina — Zona norte",price:"USD 65.000",priceN:65000,zone:"centro",type:"terreno",op:"venta",rooms:0,m2:300,bath:0,img:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=700&q=80",featured:false},
+  {id:8,title:"Departamento 3 ambientes — Vista puerto",price:"USD 155.000",priceN:155000,zone:"puerto",type:"departamento",op:"venta",rooms:3,m2:88,bath:2,img:"https://images.unsplash.com/photo-1574362848149-11496d93a7c7?w=700&q=80",featured:false},
+  {id:9,title:"PH 2 ambientes con terraza exclusiva",price:"$320.000/mes",priceN:0,zone:"centro",type:"ph",op:"alquiler",rooms:2,m2:65,bath:1,img:"https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=700&q=80",featured:false},
+];
+
+const TESTI = [
+  {name:"María González",role:"Compró departamento en Centro",text:"Excelente atención de principio a fin. Acompañaron cada paso de la compra, resolviendo todas nuestras dudas. Muy profesionales y honestos.",stars:5,init:"M"},
+  {name:"Roberto Fernández",role:"Vendió casa en Los Troncos",text:"Vendimos en menos tiempo del esperado y al precio que pedíamos. El equipo de Caramello conoce muy bien el mercado local.",stars:5,init:"R"},
+  {name:"Cecilia Morales",role:"Alquila departamento en Güemes",text:"El proceso de alquiler fue muy sencillo. Toda la documentación en orden, rápidos y confiables. Los recomiendo sin ninguna duda.",stars:5,init:"C"},
+  {name:"Diego Suárez",role:"Compró PH en Puerto",text:"Buscaba algo específico y no fue fácil, pero el equipo no se rindió hasta encontrar exactamente lo que necesitaba.",stars:5,init:"D"},
+  {name:"Laura Pérez",role:"Tasación y venta de local",text:"La tasación fue muy precisa. Vendimos en el tiempo estimado y al valor del informe. Transparencia total en todo momento.",stars:5,init:"L"},
+  {name:"Martín Álvarez",role:"Inversión en departamento",text:"Me asesoraron muy bien para mi primera inversión. Conocen perfectamente el mercado y los números. Hoy tengo un excelente rendimiento.",stars:5,init:"M"},
+];
+
+const IG = [
+  {img:"https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=500&q=80",likes:142,comments:18},
+  {img:"https://images.unsplash.com/photo-1484154218962-a197022b5858?w=500&q=80",likes:89,comments:11},
+  {img:"https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=500&q=80",likes:203,comments:24},
+  {img:"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=500&q=80",likes:167,comments:31},
+  {img:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=500&q=80",likes:118,comments:15},
+  {img:"https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=500&q=80",likes:94,comments:8},
+  {img:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=500&q=80",likes:221,comments:27},
+  {img:"https://images.unsplash.com/photo-1574362848149-11496d93a7c7?w=500&q=80",likes:76,comments:9},
+];
+
+const favs = new Set();
+
+/* ── NAVIGATION ── */
+const pages = {home:'pg-home',propiedades:'pg-propiedades',tasaciones:'pg-tasaciones',contacto:'pg-contacto'};
+const navIds = {home:'n-home',propiedades:'n-props',tasaciones:'n-tas',contacto:'n-contact'};
+
+function go(key) {
+  Object.values(pages).forEach(id => document.getElementById(id).classList.remove('active'));
+  document.querySelectorAll('.nav-menu a').forEach(a => a.classList.remove('active'));
+  document.getElementById(pages[key]).classList.add('active');
+  const nEl = document.getElementById(navIds[key]);
+  if(nEl) nEl.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('navMenu').classList.remove('open');
+  if(key==='propiedades') renderProps(PROPS);
+  initReveal();
+}
+
+function toggleBurger() {
+  document.getElementById('navMenu').classList.toggle('open');
+}
+
+/* ── CARD HTML ── */
+function roomIcon() { return `<svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`; }
+function bathIcon() { return `<svg viewBox="0 0 24 24"><path d="M4 12h16M4 12V6a2 2 0 012-2h2M20 12v6a2 2 0 01-2 2H6a2 2 0 01-2-2v-6"/><circle cx="6" cy="6" r="2"/></svg>`; }
+function areaIcon() { return `<svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`; }
+function locIcon() { return `<svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>`; }
+function heartIcon(filled) { return filled ? `<svg viewBox="0 0 24 24" fill="#1a7a6e" stroke="#1a7a6e"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>` : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>`; }
+function shareIcon() { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`; }
+
+function cap(s) { return s.charAt(0).toUpperCase()+s.slice(1); }
+
+function cardHTML(p) {
+  const saved = favs.has(p.id);
+  const hasRooms = p.rooms > 0;
+  const hasBath  = p.bath  > 0;
+  const feats = `
+    ${hasRooms ? `<div class="prop-feat">${roomIcon()} ${p.rooms} amb.</div>` : ''}
+    ${hasBath  ? `<div class="prop-feat">${bathIcon()} ${p.bath} baño${p.bath>1?'s':''}</div>` : ''}
+    <div class="prop-feat">${areaIcon()} ${p.m2} m²</div>`;
+
+  return `<div class="prop-card" onclick="openCard(${p.id})">
+    <div class="prop-thumb">
+      <img src="${p.img}" alt="${p.title}" loading="lazy">
+      <div class="prop-thumb-overlay"></div>
+      <span class="prop-tag ${p.op}">
+        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2">
+          ${p.op==='venta'?'<path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>':'<path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>'}
+        </svg>
+        ${p.op==='venta'?'Venta':'Alquiler'}
+      </span>
+      <div class="prop-actions-overlay">
+        <button class="prop-action-btn ${saved?'saved':''}" onclick="event.stopPropagation();toggleFav(${p.id},this)" title="${saved?'Guardado':'Guardar'}">${heartIcon(saved)}</button>
+        <button class="prop-action-btn" onclick="event.stopPropagation()" title="Compartir">${shareIcon()}</button>
+      </div>
+    </div>
+    <div class="prop-body">
+      <div class="prop-price">${p.price}</div>
+      <div class="prop-name">${p.title}</div>
+      <div class="prop-loc">${locIcon()} ${cap(p.zone)} &nbsp;·&nbsp; ${cap(p.type)}</div>
+      <div class="prop-divider"></div>
+      <div class="prop-feats">${feats}</div>
+    </div>
+  </div>`;
+}
+
+function toggleFav(id, btn) {
+  if(favs.has(id)){ favs.delete(id); btn.classList.remove('saved'); btn.innerHTML=heartIcon(false); }
+  else { favs.add(id); btn.classList.add('saved'); btn.innerHTML=heartIcon(true); }
+}
+
+function openCard(id) {
+  const p = PROPS.find(x=>x.id===id);
+  go('contacto');
+  setTimeout(()=>{
+    const ta = document.querySelector('#pg-contacto textarea');
+    if(ta) ta.value=`Hola, me interesa la propiedad "${p.title}" (${p.price}). Por favor contáctenme.`;
+  },200);
+}
+
+/* ── RENDER ── */
+function renderFeatured() {
+  document.getElementById('feat-grid').innerHTML = PROPS.filter(p=>p.featured).map(cardHTML).join('');
+}
+
+function renderProps(list) {
+  const grid = document.getElementById('props-grid');
+  const ct   = document.getElementById('count-txt');
+  ct.innerHTML = `<strong>${list.length}</strong> propiedad${list.length!==1?'es':''} encontrada${list.length!==1?'s':''}`;
+  if(!list.length) {
+    grid.innerHTML = `<div class="no-results-box" style="grid-column:1/-1">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <h3>Sin resultados</h3><p>Probá ajustando los filtros de búsqueda.</p></div>`;
+    return;
+  }
+  grid.innerHTML = list.map(cardHTML).join('');
+}
+
+function renderTestimonials() {
+  const starSVG = (n,total) => Array.from({length:total},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<n?'star-filled':'star-empty'}"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`).join('');
+  document.getElementById('testi-grid').innerHTML = TESTI.map(t=>`
+    <div class="testi-card">
+      <div class="testi-quote-mark">"</div>
+      <div class="testi-stars">${starSVG(t.stars,5)}</div>
+      <p class="testi-text">${t.text}</p>
+      <div class="testi-sep"></div>
+      <div class="testi-author">
+        <div class="testi-avatar">${t.init}</div>
+        <div><div class="testi-name">${t.name}</div><div class="testi-role">${t.role}</div></div>
+      </div>
+    </div>`).join('');
+}
+
+function renderIG() {
+  document.getElementById('ig-grid').innerHTML = IG.map(ig=>`
+    <div class="ig-cell">
+      <img src="${ig.img}" alt="Instagram" loading="lazy">
+      <div class="ig-hover">
+        <div class="ig-hover-stat">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          ${ig.likes}
+        </div>
+        <div class="ig-hover-stat">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          ${ig.comments}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+/* ── FILTERS ── */
+function applyFilters() {
+  const op    = document.getElementById('fOp').value;
+  const tipo  = document.getElementById('fTipo').value;
+  const zona  = document.getElementById('fZona').value;
+  const amb   = document.getElementById('fAmb').value;
+  const pMax  = document.getElementById('fPrecio').value;
+  const res   = PROPS.filter(p=>{
+    if(op   && p.op!==op) return false;
+    if(tipo && p.type!==tipo) return false;
+    if(zona && p.zone!==zona) return false;
+    if(amb) { const r=parseInt(amb); if(amb==='4'&&p.rooms<4) return false; if(amb!=='4'&&p.rooms!==r) return false; }
+    if(pMax && p.priceN>parseInt(pMax)) return false;
+    return true;
+  });
+  renderProps(res);
+}
+
+function resetFilters() {
+  ['fOp','fTipo','fZona','fAmb','fPrecio'].forEach(id=>document.getElementById(id).value='');
+  renderProps(PROPS);
+}
+
+function setView(v) {
+  const grid = document.getElementById('props-grid');
+  document.getElementById('vGrid').classList.toggle('on',v==='grid');
+  document.getElementById('vList').classList.toggle('on',v==='list');
+  grid.style.gridTemplateColumns = v==='list' ? '1fr' : 'repeat(auto-fill,minmax(340px,1fr))';
+}
+
+/* ── COUNT-UP ── */
+function countUp() {
+  document.querySelectorAll('.stat-num[data-to]:not([data-done])').forEach(el=>{
+    el.dataset.done='1';
+    const target=parseInt(el.dataset.to), dur=2000, step=target/(dur/14);
+    let cur=0;
+    const iv=setInterval(()=>{
+      cur+=step; if(cur>=target){cur=target;clearInterval(iv);}
+      el.textContent=Math.floor(cur).toLocaleString('es-AR');
+    },14);
+  });
+}
+
+/* ── SCROLL REVEAL ── */
+const ro = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) {
+      e.target.classList.add('vis');
+      if(e.target.closest('.stats-sec')) setTimeout(countUp,300);
+    }
+  });
+},{threshold:0.12});
+
+function initReveal() {
+  setTimeout(()=>{
+    document.querySelectorAll('.rev:not([data-obs])').forEach(el=>{ el.dataset.obs='1'; ro.observe(el); });
+  },50);
+}
+
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll',()=>{ document.getElementById('nav').classList.toggle('solid',window.scrollY>30); });
+
+/* ── FORMS ── */
+function onSubmitTas()     { alert('¡Solicitud recibida! Te contactamos en 24hs hábiles.'); }
+function onSubmitContact() { alert('¡Mensaje enviado! Te respondemos a la brevedad.'); }
+
+/* ── INIT ── */
+document.addEventListener('DOMContentLoaded',()=>{
+  renderFeatured();
+  renderTestimonials();
+  renderIG();
+  renderProps(PROPS);
+  initReveal();
+});
+</script>
+</body>
+</html>
